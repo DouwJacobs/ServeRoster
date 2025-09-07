@@ -1,0 +1,4 @@
+pandas
+pulp
+gspread
+oauth2client
