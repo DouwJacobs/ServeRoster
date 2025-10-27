@@ -153,13 +153,13 @@ def generate_full_schedule_linearized(
 
 # ----------------- HELPERS -----------------
 def schedule_to_dataframe(schedule, sundays, slots, incharge_schedule):
-    START_TIME = datetime.strptime("07:40", "%H:%M")
+    START_TIME = datetime.strptime("07:45", "%H:%M")
     SLOT_DURATION = timedelta(minutes=45)
     times = [(START_TIME + i * SLOT_DURATION).strftime("%H:%M") for i in range(slots)]
     formatted = [[" & ".join(slot) for slot in week] for week in schedule]
 
     df = pd.DataFrame(formatted, columns=times)
-    df.insert(0, "In Charge", incharge_schedule)  # Add in-charge as first column
+    df.insert(0, "I", incharge_schedule)  # Add in-charge as first column
     df.index = [d.strftime("%Y-%m-%d") for d in sundays]
     return df
 
@@ -170,16 +170,16 @@ def calculate_distribution(counts):
 def schedule_to_gsheet_table(schedule, sundays, slots, incharge_schedule):
     """
     Converts the schedule into a 2D list ready for Google Sheets.
-    Each slot is joined as "Person1 & Person2", with an In Charge column.
+    Each slot is joined as "Person1 & Person2", with an I column.
 
     Returns: list of lists (first row is headers)
     """
-    START_TIME = datetime.strptime("07:40", "%H:%M")
+    START_TIME = datetime.strptime("07:45", "%H:%M")
     SLOT_DURATION = timedelta(minutes=45)
 
     # Generate headers (time slots)
     times = [(START_TIME + i * SLOT_DURATION).strftime("%H:%M") for i in range(slots)]
-    headers = ["Date", "In Charge"] + times
+    headers = ["Date", "I"] + times
 
     # Build rows
     rows = []
